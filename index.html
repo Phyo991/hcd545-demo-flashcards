@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0a1224" />
-  <meta name="description" content="HCD-545 Demo Cards — flashcard study for A1/A2 demo prep" />
+  <meta name="description" content="HCD-545 Demo Cards — Emergency demo prep + lecture flashcards" />
   <title>HCD-545 Demo Cards</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,20 +14,36 @@
 <body>
   <div class="stars" aria-hidden="true"></div>
 
-  <!-- Hero / start -->
+  <!-- Home: pick a track -->
   <section id="hero" class="hero">
     <p class="brand">HCD-545 Demo Cards</p>
-    <p class="tagline">Tap through VR concepts for your A1/A2 demo — no typing required.</p>
-    <button type="button" id="btn-start" class="btn-primary">Start studying</button>
-    <button type="button" id="btn-checklist" class="btn-ghost">What to memorize</button>
+    <p class="tagline">Two separate tracks — pick one. Tap to flip. No typing.</p>
+
+    <div class="track-picks">
+      <button type="button" id="btn-emergency" class="btn-track btn-emergency">
+        <span class="btn-track-label">Emergency</span>
+        <span class="btn-track-sub">Last-minute demo must-know · S1 / S2 / S3 / My A1</span>
+      </button>
+      <button type="button" id="btn-slides" class="btn-track btn-slides">
+        <span class="btn-track-label">From slides</span>
+        <span class="btn-track-sub">Lecture recaps &amp; exit questions · Lec1–Lec6</span>
+      </button>
+      <button type="button" id="btn-all" class="btn-ghost">Study all (optional)</button>
+    </div>
+
+    <div class="checklist-links">
+      <button type="button" id="btn-check-emergency" class="btn-ghost">Emergency checklist</button>
+      <button type="button" id="btn-check-slides" class="btn-ghost">Slides checklist</button>
+    </div>
   </section>
 
-  <!-- Memorize checklist -->
-  <section id="checklist" class="checklist hidden" aria-labelledby="checklist-title">
+  <!-- Emergency memorize list -->
+  <section id="checklist-emergency" class="checklist hidden" aria-labelledby="check-em-title">
     <header class="panel-header">
-      <h1 id="checklist-title">What to memorize</h1>
-      <button type="button" id="btn-back-hero" class="btn-text">← Back</button>
+      <h1 id="check-em-title">Emergency checklist</h1>
+      <button type="button" class="btn-text btn-back-home">← Home</button>
     </header>
+    <p class="checklist-lead">Last-minute speakable answers before the demo.</p>
     <ul class="checklist-list">
       <li>WebXR, isSessionSupported, 3DoF vs 6DoF, inside-out tracking</li>
       <li>Controller fallback, stereo, IPD, lenses, frame budget / late frames</li>
@@ -38,22 +54,67 @@
       <li>Cybersickness comfort, FPS vs 1% low</li>
       <li>My A1: size-check task, live URL, key files, phone FPS, credits</li>
     </ul>
-    <button type="button" id="btn-start-from-list" class="btn-primary">Start studying</button>
+    <button type="button" id="btn-start-emergency-from-list" class="btn-primary">Start Emergency</button>
+  </section>
+
+  <!-- Slides memorize list -->
+  <section id="checklist-slides" class="checklist hidden" aria-labelledby="check-sl-title">
+    <header class="panel-header">
+      <h1 id="check-sl-title">Slides checklist</h1>
+      <button type="button" class="btn-text btn-back-home">← Home</button>
+    </header>
+    <p class="checklist-lead">Key message per week + exit-question topics.</p>
+    <ul class="checklist-list">
+      <li><strong>Lec1</strong> — XR umbrella; immersion ≠ presence; VR loop. Exit: presence vs immersion; lowest AIP axis</li>
+      <li><strong>Lec2</strong> — Depth cues, VAC, frame budget, sensory conflict. Exit: menu at 30 cm; late frame turning vs objects</li>
+      <li><strong>Lec3</strong> — Gaze dwell, Fitts/° size, teleport, XAUR, fallback chain. Exit: head tremor; seated sound off</li>
+      <li><strong>Lec4</strong> — Optics, inside-out + IMU, OpenXR, XRI vs Meta. Exit: Quest→Galaxy XR; quiver behind back</li>
+      <li><strong>Lec5</strong> — Bowman’s five; ray/poke/grab; hands limits; UI distance. Exit: name the task; buttons that miss</li>
+      <li><strong>Lec6</strong> — Place/plausibility; scale/light/sound; avg vs 1% low. Exit: stutter toward the window</li>
+    </ul>
+    <button type="button" id="btn-start-slides-from-list" class="btn-primary">Start From slides</button>
   </section>
 
   <!-- Study app -->
   <section id="study" class="study hidden">
     <header class="study-header">
-      <p class="brand-sm">HCD-545 Demo Cards</p>
-      <button type="button" id="btn-show-list" class="btn-text">Checklist</button>
+      <p class="brand-sm" id="study-track-label">HCD-545</p>
+      <div class="study-header-actions">
+        <button type="button" id="btn-show-list" class="btn-text">Checklist</button>
+        <button type="button" id="btn-home" class="btn-text">Home</button>
+      </div>
     </header>
 
-    <div class="deck-chips" role="tablist" aria-label="Deck filter">
+    <div id="chip-group-emergency" class="deck-chips hidden" role="tablist" aria-label="Emergency decks">
+      <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All Emergency</button>
+      <button type="button" class="chip" data-deck="S1" role="tab" aria-selected="false">S1</button>
+      <button type="button" class="chip" data-deck="S2" role="tab" aria-selected="false">S2</button>
+      <button type="button" class="chip" data-deck="S3" role="tab" aria-selected="false">S3</button>
+      <button type="button" class="chip" data-deck="A1" role="tab" aria-selected="false">My A1</button>
+    </div>
+
+    <div id="chip-group-slides" class="deck-chips hidden" role="tablist" aria-label="Lecture decks">
+      <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All Lec</button>
+      <button type="button" class="chip" data-deck="Lec1" role="tab" aria-selected="false">Lec1</button>
+      <button type="button" class="chip" data-deck="Lec2" role="tab" aria-selected="false">Lec2</button>
+      <button type="button" class="chip" data-deck="Lec3" role="tab" aria-selected="false">Lec3</button>
+      <button type="button" class="chip" data-deck="Lec4" role="tab" aria-selected="false">Lec4</button>
+      <button type="button" class="chip" data-deck="Lec5" role="tab" aria-selected="false">Lec5</button>
+      <button type="button" class="chip" data-deck="Lec6" role="tab" aria-selected="false">Lec6</button>
+    </div>
+
+    <div id="chip-group-all" class="deck-chips hidden" role="tablist" aria-label="All decks">
       <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All</button>
       <button type="button" class="chip" data-deck="S1" role="tab" aria-selected="false">S1</button>
       <button type="button" class="chip" data-deck="S2" role="tab" aria-selected="false">S2</button>
       <button type="button" class="chip" data-deck="S3" role="tab" aria-selected="false">S3</button>
       <button type="button" class="chip" data-deck="A1" role="tab" aria-selected="false">My A1</button>
+      <button type="button" class="chip" data-deck="Lec1" role="tab" aria-selected="false">Lec1</button>
+      <button type="button" class="chip" data-deck="Lec2" role="tab" aria-selected="false">Lec2</button>
+      <button type="button" class="chip" data-deck="Lec3" role="tab" aria-selected="false">Lec3</button>
+      <button type="button" class="chip" data-deck="Lec4" role="tab" aria-selected="false">Lec4</button>
+      <button type="button" class="chip" data-deck="Lec5" role="tab" aria-selected="false">Lec5</button>
+      <button type="button" class="chip" data-deck="Lec6" role="tab" aria-selected="false">Lec6</button>
     </div>
 
     <div class="progress-wrap">

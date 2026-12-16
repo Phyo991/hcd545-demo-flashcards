@@ -1,16 +1,25 @@
 (function () {
-  const STORAGE_KEY = "hcd545-demo-cards-v1";
+  const STORAGE_KEY = "hcd545-demo-cards-v2";
   const cards = window.FLASHCARDS || [];
 
   const els = {
     hero: document.getElementById("hero"),
-    checklist: document.getElementById("checklist"),
+    checkEm: document.getElementById("checklist-emergency"),
+    checkSl: document.getElementById("checklist-slides"),
     study: document.getElementById("study"),
-    btnStart: document.getElementById("btn-start"),
-    btnChecklist: document.getElementById("btn-checklist"),
-    btnBackHero: document.getElementById("btn-back-hero"),
-    btnStartFromList: document.getElementById("btn-start-from-list"),
+    btnEmergency: document.getElementById("btn-emergency"),
+    btnSlides: document.getElementById("btn-slides"),
+    btnAll: document.getElementById("btn-all"),
+    btnCheckEm: document.getElementById("btn-check-emergency"),
+    btnCheckSl: document.getElementById("btn-check-slides"),
+    btnStartEmList: document.getElementById("btn-start-emergency-from-list"),
+    btnStartSlList: document.getElementById("btn-start-slides-from-list"),
     btnShowList: document.getElementById("btn-show-list"),
+    btnHome: document.getElementById("btn-home"),
+    studyTrackLabel: document.getElementById("study-track-label"),
+    chipEm: document.getElementById("chip-group-emergency"),
+    chipSl: document.getElementById("chip-group-slides"),
+    chipAll: document.getElementById("chip-group-all"),
     card: document.getElementById("card"),
     deckLabel: document.getElementById("card-deck"),
     frontText: document.getElementById("card-front-text"),
@@ -22,11 +31,11 @@
     btnNext: document.getElementById("btn-next"),
     btnShuffle: document.getElementById("btn-shuffle"),
     btnKnow: document.getElementById("btn-know"),
-    btnLearning: document.getElementById("btn-learning"),
-    chips: document.querySelectorAll(".chip")
+    btnLearning: document.getElementById("btn-learning")
   };
 
   let state = {
+    track: "emergency", /* emergency | slides | all */
     deck: "all",
     order: [],
     index: 0,
@@ -37,7 +46,10 @@
   function loadStatus() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : {};
+      if (raw) return JSON.parse(raw);
+      /* migrate v1 if present */
+      const v1 = localStorage.getItem("hcd545-demo-cards-v1");
+      return v1 ? JSON.parse(v1) : {};
     } catch {
       return {};
     }
@@ -53,7 +65,11 @@
 
   function filteredIds() {
     return cards
-      .filter((c) => state.deck === "all" || c.deck === state.deck)
+      .filter((c) => {
+        if (state.track !== "all" && c.track !== state.track) return false;
+        if (state.deck !== "all" && c.deck !== state.deck) return false;
+        return true;
+      })
       .map((c) => c.id);
   }
 
@@ -76,7 +92,33 @@
   }
 
   function deckDisplay(deck) {
-    return deck === "A1" ? "My A1" : deck;
+    if (deck === "A1") return "My A1";
+    return deck;
+  }
+
+  function trackLabel() {
+    if (state.track === "emergency") return "Emergency";
+    if (state.track === "slides") return "From slides";
+    return "All cards";
+  }
+
+  function activeChipGroup() {
+    if (state.track === "emergency") return els.chipEm;
+    if (state.track === "slides") return els.chipSl;
+    return els.chipAll;
+  }
+
+  function syncChipGroups() {
+    els.chipEm.classList.toggle("hidden", state.track !== "emergency");
+    els.chipSl.classList.toggle("hidden", state.track !== "slides");
+    els.chipAll.classList.toggle("hidden", state.track !== "all");
+
+    const group = activeChipGroup();
+    group.querySelectorAll(".chip").forEach((chip) => {
+      const on = chip.dataset.deck === state.deck;
+      chip.classList.toggle("active", on);
+      chip.setAttribute("aria-selected", on ? "true" : "false");
+    });
   }
 
   function renderCard() {
@@ -100,8 +142,7 @@
     els.progressCount.textContent = pos + " / " + total;
 
     const learning = state.order.filter((id) => state.status[id] !== "know").length;
-    els.learningCount.textContent =
-      learning + " still learning";
+    els.learningCount.textContent = learning + " still learning";
 
     const known = state.order.filter((id) => state.status[id] === "know").length;
     const pct = total ? Math.round((known / total) * 100) : 0;
@@ -110,11 +151,16 @@
 
   function show(view) {
     els.hero.classList.toggle("hidden", view !== "hero");
-    els.checklist.classList.toggle("hidden", view !== "checklist");
+    els.checkEm.classList.toggle("hidden", view !== "checklist-emergency");
+    els.checkSl.classList.toggle("hidden", view !== "checklist-slides");
     els.study.classList.toggle("hidden", view !== "study");
   }
 
-  function startStudy() {
+  function startStudy(track) {
+    state.track = track;
+    state.deck = "all";
+    els.studyTrackLabel.textContent = trackLabel();
+    syncChipGroups();
     rebuildOrder(false);
     renderCard();
     renderProgress();
@@ -144,12 +190,37 @@
     go(1);
   }
 
+  function bindChipGroup(group) {
+    group.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        state.deck = chip.dataset.deck;
+        syncChipGroups();
+        rebuildOrder(false);
+        renderCard();
+        renderProgress();
+      });
+    });
+  }
+
   /* Events */
-  els.btnStart.addEventListener("click", startStudy);
-  els.btnStartFromList.addEventListener("click", startStudy);
-  els.btnChecklist.addEventListener("click", () => show("checklist"));
-  els.btnBackHero.addEventListener("click", () => show("hero"));
-  els.btnShowList.addEventListener("click", () => show("checklist"));
+  els.btnEmergency.addEventListener("click", () => startStudy("emergency"));
+  els.btnSlides.addEventListener("click", () => startStudy("slides"));
+  els.btnAll.addEventListener("click", () => startStudy("all"));
+  els.btnCheckEm.addEventListener("click", () => show("checklist-emergency"));
+  els.btnCheckSl.addEventListener("click", () => show("checklist-slides"));
+  els.btnStartEmList.addEventListener("click", () => startStudy("emergency"));
+  els.btnStartSlList.addEventListener("click", () => startStudy("slides"));
+
+  document.querySelectorAll(".btn-back-home").forEach((btn) => {
+    btn.addEventListener("click", () => show("hero"));
+  });
+
+  els.btnHome.addEventListener("click", () => show("hero"));
+  els.btnShowList.addEventListener("click", () => {
+    if (state.track === "slides") show("checklist-slides");
+    else if (state.track === "emergency") show("checklist-emergency");
+    else show("checklist-slides");
+  });
 
   els.card.addEventListener("click", flip);
   els.btnPrev.addEventListener("click", () => go(-1));
@@ -162,20 +233,9 @@
   els.btnKnow.addEventListener("click", () => mark("know"));
   els.btnLearning.addEventListener("click", () => mark("learning"));
 
-  els.chips.forEach((chip) => {
-    chip.addEventListener("click", () => {
-      els.chips.forEach((c) => {
-        c.classList.remove("active");
-        c.setAttribute("aria-selected", "false");
-      });
-      chip.classList.add("active");
-      chip.setAttribute("aria-selected", "true");
-      state.deck = chip.dataset.deck;
-      rebuildOrder(false);
-      renderCard();
-      renderProgress();
-    });
-  });
+  bindChipGroup(els.chipEm);
+  bindChipGroup(els.chipSl);
+  bindChipGroup(els.chipAll);
 
   document.addEventListener("keydown", (e) => {
     if (els.study.classList.contains("hidden")) return;
@@ -191,6 +251,5 @@
     }
   });
 
-  /* Default view */
   show("hero");
 })();

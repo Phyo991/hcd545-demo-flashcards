@@ -73,6 +73,87 @@ body {
   padding: 1.25rem 1.25rem calc(1.5rem + var(--safe-b));
 }
 
+.track-picks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.btn-track {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  width: 100%;
+  text-align: left;
+  font-family: var(--font-ui);
+  padding: 1.1rem 1.25rem;
+  min-height: 72px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-track:active {
+  transform: scale(0.98);
+}
+
+.btn-track-label {
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.btn-track-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  opacity: 0.85;
+}
+
+.btn-emergency {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.btn-emergency:hover {
+  box-shadow: 0 0 24px rgba(251, 191, 36, 0.2);
+}
+
+.btn-slides {
+  background: var(--accent-dim);
+  border-color: rgba(94, 234, 212, 0.45);
+  color: var(--accent);
+}
+
+.btn-slides:hover {
+  box-shadow: 0 0 24px rgba(94, 234, 212, 0.28);
+}
+
+.checklist-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.checklist-lead {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.study-header-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
 .hidden {
   display: none !important;
 }
