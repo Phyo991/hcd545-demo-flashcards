@@ -172,6 +172,62 @@
     return cards.find((c) => c.id === id) || null;
   }
 
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /** Parse Emergency backs: SIMPLE / SAY / optional WHY */
+  function parseEasyBack(back) {
+    if (!back || !/^SIMPLE:/m.test(back)) return null;
+    const parts = { simple: "", say: "", why: "" };
+    back.split(/(?=^(?:SIMPLE|SAY|WHY):)/m).forEach((section) => {
+      const m = section.match(/^(SIMPLE|SAY|WHY):\s*([\s\S]*)$/);
+      if (m) parts[m[1].toLowerCase()] = m[2].trim();
+    });
+    if (!parts.simple && !parts.say) return null;
+    return parts;
+  }
+
+  function renderBack(card) {
+    const el = els.backText;
+    if (card.track === "emergency") {
+      const parts = parseEasyBack(card.back);
+      if (parts) {
+        let html =
+          '<div class="easy-back">' +
+          '<div class="easy-block easy-simple">' +
+          '<span class="easy-label">Simple</span>' +
+          '<p class="easy-body">' +
+          escapeHtml(parts.simple) +
+          "</p></div>";
+        if (parts.say) {
+          html +=
+            '<div class="easy-block easy-say">' +
+            '<span class="easy-label">Say</span>' +
+            '<p class="easy-body">' +
+            escapeHtml(parts.say) +
+            "</p></div>";
+        }
+        if (parts.why) {
+          html +=
+            '<div class="easy-block easy-why">' +
+            '<span class="easy-label">Why</span>' +
+            '<p class="easy-body">' +
+            escapeHtml(parts.why) +
+            "</p></div>";
+        }
+        html += "</div>";
+        el.innerHTML = html;
+        return;
+      }
+    }
+    el.textContent = card.back;
+  }
+
   function show(view) {
     els.hero.classList.toggle("hidden", view !== "hero");
     els.pickEm.classList.toggle("hidden", view !== "pick-emergency");
@@ -283,7 +339,7 @@
 
     els.deckLabel.textContent = deckDisplay(c.deck);
     els.frontText.textContent = c.front;
-    els.backText.textContent = c.back;
+    renderBack(c);
     els.card.classList.toggle("flipped", state.flipped);
     updateMarkRow();
   }

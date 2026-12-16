@@ -6,91 +6,91 @@ window.FLASHCARDS = [
     track: "emergency",
     deck: "S1",
     front: "What is WebXR?",
-    back: "WebXR is a browser API. It runs in a web page with no native app. One page works on phone and laptop, and on a headset if VR is supported.\n\nFor immersive VR, yes a headset. For phone mono or stereo, no."
+    back: "SIMPLE: WebXR lets a web page run VR or AR in the browser. You do not install a native app.\n\nSAY: WebXR is a browser API. It runs in a web page with no native app. One page works on phone and laptop, and on a headset if VR is supported.\n\nWHY: Headset only for full immersive VR; phone can work without one."
   },
   {
     id: "s1-webxr-headset",
     track: "emergency",
     deck: "S1",
     front: "Do you need a headset for WebXR?",
-    back: "For immersive VR, yes a headset. For phone mono or stereo, no."
+    back: "SIMPLE: Only for full immersive VR. On a phone you can use WebXR without a headset.\n\nSAY: For immersive VR, yes a headset. For phone mono or stereo, no."
   },
   {
     id: "s1-issession",
     track: "emergency",
     deck: "S1",
     front: "Why use isSessionSupported — not userAgent?",
-    back: "isSessionSupported checks whether this browser/device can actually run an immersive-vr (or AR) session. User-agent sniffing lies across browsers and OS builds; capability detection is the reliable gate before showing Enter VR."
+    back: "SIMPLE: Ask the browser if VR really works on this device. Do not guess from the browser name (userAgent).\n\nSAY: Use isSessionSupported before showing Enter VR. Do not trust userAgent.\n\nWHY: Capability check is safer than sniffing."
   },
   {
     id: "s1-dof",
     track: "emergency",
     deck: "S1",
     front: "3DoF vs 6DoF — what’s the difference?",
-    back: "3DoF tracks orientation only (yaw/pitch/roll) — you can look around but not walk in space. 6DoF adds position (x/y/z), so you can lean, duck, and move; that needs positional tracking."
+    back: "SIMPLE: 3DoF = look around only (turn your head). 6DoF = also move in space (lean, duck, step).\n\nSAY: 3DoF is rotation only. 6DoF adds position — lean and move.\n\nWHY: 6DoF needs positional tracking."
   },
   {
     id: "s1-insideout",
     track: "emergency",
     deck: "S1",
     front: "What is inside-out tracking?",
-    back: "Cameras on the headset watch the room and compute pose — no external base stations required. Most consumer headsets and phone AR use this approach."
+    back: "SIMPLE: Cameras on the headset watch the room. You do not need base stations on the walls.\n\nSAY: Inside-out tracking uses headset cameras — no base stations.\n\nWHY: Most Quest and phone AR use this."
   },
   {
     id: "s1-controller-fallback",
     track: "emergency",
     deck: "S1",
     front: "Controller leaves view — what happens / what’s the fallback?",
-    back: "Inside-out systems lose accurate controller pose when cameras can’t see it. Fall back to the next input in the chain (hands, gaze, or screen pointer) so the user can still select."
+    back: "SIMPLE: If cameras cannot see the controller, pose tracking fails. Switch to the next input so the user can still select.\n\nSAY: When the controller is out of view, fall back: hands → gaze → pointer."
   },
   {
     id: "s1-stereo",
     track: "emergency",
     deck: "S1",
     front: "What is stereo rendering and why do we need it?",
-    back: "Stereo means drawing a slightly different image for each eye so depth cues match real vision. Without it, the scene looks flat and immersion breaks in a headset."
+    back: "SIMPLE: Stereo means a slightly different picture for each eye. That makes depth feel real.\n\nSAY: Stereo draws one image per eye so the scene has depth.\n\nWHY: Without it, headset VR looks flat."
   },
   {
     id: "s1-ipd",
     track: "emergency",
     deck: "S1",
     front: "What is IPD, and what’s a typical range?",
-    back: "IPD is interpupillary distance — the spacing between the eyes (and thus between stereo cameras). Typical adult range is about 55–70 mm; wrong IPD causes blur or strain."
+    back: "SIMPLE: IPD is the distance between your eyes (interpupillary distance). Adults are often about 55–70 mm.\n\nSAY: IPD is eye spacing — about 55–70 mm. Wrong IPD feels blurry or tiring."
   },
   {
     id: "s1-lenses",
     track: "emergency",
     deck: "S1",
     front: "Why do VR headsets need lenses?",
-    back: "Screens sit centimeters from the eyes. Lenses focus and warp the image so the display looks sharp and fills a wide field of view at that short distance."
+    back: "SIMPLE: The screens sit very close to your eyes. Lenses make the image look sharp and wide.\n\nSAY: Lenses focus the near screen so you see a clear, wide view."
   },
   {
     id: "s1-framebudget",
     track: "emergency",
     deck: "S1",
     front: "What’s the frame budget at 72 Hz and at 60 Hz?",
-    back: "At 72 Hz you have about 13.9 ms per frame; at 60 Hz about 16.7 ms. Missing that budget means late or dropped frames and discomfort."
+    back: "SIMPLE: Frame budget = time to draw one frame. Faster refresh means less time per frame.\n\nSAY: 72 Hz ≈ 13.9 ms per frame. 60 Hz ≈ 16.7 ms. Miss it → stutter."
   },
   {
     id: "s1-lateframe",
     track: "emergency",
     deck: "S1",
     front: "What does a late frame look or feel like?",
-    back: "Judder, stutter, or world lag when you turn your head. It feels wrong immediately — users get discomfort or cybersickness faster than with a steady frame rate."
+    back: "SIMPLE: The world lags or shakes when you turn your head. It feels wrong right away.\n\nSAY: Late frames feel like judder or lag — and can make people sick faster."
   },
   {
     id: "s1-openxr",
     track: "emergency",
     deck: "S1",
     front: "What is OpenXR and why mention it?",
-    back: "OpenXR is a cross-vendor native API so one app can target many headsets. On the web we use WebXR; OpenXR is the parallel idea for native builds across Quest, PCVR, etc."
+    back: "SIMPLE: OpenXR is a native API so one app can target many headsets. On the web we use WebXR instead.\n\nSAY: OpenXR is for native apps across headsets. On the web we use WebXR."
   },
   {
     id: "s1-inputorder",
     track: "emergency",
     deck: "S1",
     front: "What’s the preferred input order?",
-    back: "Controller → hands → gaze → pointer. Prefer the richest, most precise input available, then degrade gracefully when it isn’t."
+    back: "SIMPLE: Use the best input you have first. Then fall back to simpler ones.\n\nSAY: Preferred order: controller → hands → gaze → pointer."
   },
 
   /* ========== EMERGENCY: S2 Design 3D UIs ========== */
@@ -99,63 +99,63 @@ window.FLASHCARDS = [
     track: "emergency",
     deck: "S2",
     front: "What is a gaze dwell timer?",
-    back: "Selection fires after the user keeps looking at a target for a set time (e.g. 1–1.5 s). It replaces a click when you only have head gaze."
+    back: "SIMPLE: Look at a target for a short time (about 1–1.5 s). Then it selects — like a click without a button.\n\nSAY: Dwell selects after you keep looking for about 1–1.5 seconds.\n\nWHY: Used when you only have head gaze."
   },
   {
     id: "s2-rearm",
     track: "emergency",
     deck: "S2",
     front: "What does reset / re-arm mean for gaze?",
-    back: "After a selection, gaze input is disabled until the user looks away (or wait ends), then re-armed. That stops accidental double-fires on the same target."
+    back: "SIMPLE: After a select, gaze waits until you look away. Then it can select again.\n\nSAY: After select, re-arm only when the user looks away — stops double clicks."
   },
   {
     id: "s2-midas",
     track: "emergency",
     deck: "S2",
     front: "What is the Midas touch problem — and the fix?",
-    back: "Everything you look at gets selected unintentionally. Fix with dwell delay, re-arm after select, clear hover feedback, and generous inactive ‘safe’ zones."
+    back: "SIMPLE: Everything you look at gets selected by accident. That is the Midas touch problem.\n\nSAY: Fix with dwell delay, re-arm after select, clear feedback, and safe zones."
   },
   {
     id: "s2-fitts",
     track: "emergency",
     deck: "S2",
     front: "What does Fitts’s law say for VR targets?",
-    back: "Time to hit a target rises with distance and falls with size. Make interactive objects large enough in visual angle and keep frequent targets easy to reach."
+    back: "SIMPLE: Far or small targets are harder and slower to hit. Big and near targets are easier.\n\nSAY: Fitts: bigger and closer targets are faster to hit. Make VR targets large enough."
   },
   {
     id: "s2-targetsize",
     track: "emergency",
     deck: "S2",
     front: "Target size for A1 — what’s the rule?",
-    back: "Use angular size in degrees of visual angle. For A1, targets should be at least about 3° so gaze/dwell stays reliable on phone and headset."
+    back: "SIMPLE: Measure how big a target looks (degrees), not only meters. Bigger looking targets are easier for gaze.\n\nSAY: A1 targets should be at least about 3° so gaze works on phone and headset."
   },
   {
     id: "s2-a11y",
     track: "emergency",
     deck: "S2",
     front: "Name VR accessibility levers you should mention.",
-    back: "Size (large targets), speed (adjustable dwell / locomotion), contrast, captions or audio alternatives, and a safe harbor / pause so users can rest without selecting."
+    back: "SIMPLE: Make VR easier for more people — big targets, adjustable speed, clear contrast, captions, and a place to pause.\n\nSAY: Size, speed, contrast, captions, and a safe harbor / pause."
   },
   {
     id: "s2-bowman",
     track: "emergency",
     deck: "S2",
     front: "What are Bowman’s five interaction tasks?",
-    back: "Selection, manipulation, travel, wayfinding, and system control. Frame your demo UI against these categories."
+    back: "SIMPLE: Five main jobs people do in 3D / VR interfaces (Bowman’s list).\n\nSAY: Selection, manipulation, travel, wayfinding, and system control."
   },
   {
     id: "s2-norman",
     track: "emergency",
     deck: "S2",
     front: "Norman: affordance, signifier, feedback, constraint — one line each?",
-    back: "Affordance: what actions are possible. Signifier: cues that reveal them. Feedback: confirm what happened. Constraint: limit bad actions so the right path is obvious."
+    back: "SIMPLE: Four Norman words: what you can do, how you know, what happened, and what is blocked.\n\nSAY: Affordance = possible actions. Signifier = cues. Feedback = confirm. Constraint = limit mistakes."
   },
   {
     id: "s2-poke-ray",
     track: "emergency",
     deck: "S2",
     front: "Poke/grab vs ray — when, and where put menus?",
-    back: "Poke or grab for objects within arm’s reach; use a ray for distant UI. Place menus in comfortable reach or at a stable mid-distance — not stuck to the far sky."
+    back: "SIMPLE: Touch near objects with poke or grab. Point at far UI with a ray. Put menus where arms can reach.\n\nSAY: Poke/grab within reach; ray for far UI. Keep menus at mid distance — not in the far sky."
   },
 
   /* ========== EMERGENCY: S3 Immersive Environments ========== */
@@ -164,42 +164,42 @@ window.FLASHCARDS = [
     track: "emergency",
     deck: "S3",
     front: "Immersion vs presence?",
-    back: "Immersion is the technical sensory wrap (stereo, tracking, FOV). Presence is the feeling of ‘being there.’ Strong immersion supports presence; presence is the subjective outcome."
+    back: "SIMPLE: Immersion is the tech wrap (stereo, tracking, FOV). Presence is the feeling of “being there.”\n\nSAY: Immersion is what the system gives. Presence is what the user feels."
   },
   {
     id: "s3-consistency",
     track: "emergency",
     deck: "S3",
     front: "Why does consistency beat realism?",
-    back: "Users forgive stylized worlds if physics, scale, lighting, and interaction rules stay consistent. Inconsistent ‘almost real’ breaks presence faster than a coherent simple look."
+    back: "SIMPLE: A simple world with clear rules feels better than “almost real” with broken rules.\n\nSAY: Consistency beats realism — same rules for scale, light, and interaction."
   },
   {
     id: "s3-illusions",
     track: "emergency",
     deck: "S3",
     front: "Place illusion vs plausibility illusion?",
-    back: "Place illusion: you feel you’re in a place. Plausibility: events there seem credible. Both support presence; one without the other feels broken."
+    back: "SIMPLE: Place illusion = you feel you are in a place. Plausibility = events there feel believable.\n\nSAY: Place = “I’m here.” Plausibility = “this could be real.” Both help presence."
   },
   {
     id: "s3-scale-light-sound",
     track: "emergency",
     deck: "S3",
     front: "Why mention scale, lighting, shadows, and sound?",
-    back: "Correct scale anchors the body; lighting and shadows ground objects in space; spatial sound sells distance and direction. Together they sell the place illusion."
+    back: "SIMPLE: Right size, light/shadows, and sound help the world feel real and solid.\n\nSAY: Scale, lighting, shadows, and spatial sound sell the place illusion."
   },
   {
     id: "s3-cybersickness",
     track: "emergency",
     deck: "S3",
     front: "Cybersickness — comfort tools to name?",
-    back: "Vignette on move, snap turn, teleport instead of smooth locomotion, and respect reduced-motion preferences. Keep frame rate stable to cut sensory conflict."
+    back: "SIMPLE: Comfort tools reduce sickness when eyes see motion but the body does not feel it.\n\nSAY: Name vignette, snap turn, teleport, reduced motion, and steady frame rate."
   },
   {
     id: "s3-fps",
     track: "emergency",
     deck: "S3",
     front: "Average FPS vs 1% low — why both matter?",
-    back: "Average FPS can look fine while rare spikes still hitch. 1% low (worst frames) shows stutter users feel; optimize for smooth lows, not just a high average."
+    back: "SIMPLE: Average FPS can look fine while rare spikes still hitch. 1% low shows those worst frames.\n\nSAY: Report average FPS and 1% low — smooth lows matter more than a high average."
   },
 
   /* ========== EMERGENCY: My A1 ========== */
@@ -208,49 +208,49 @@ window.FLASHCARDS = [
     track: "emergency",
     deck: "A1",
     front: "What’s the A1 size-check task flow?",
-    back: "Gaze through Start → Ingenuity (0.49 m) → Hubble (13.2 m) → Webb sunshield (21.2×14.2 m) → Done. User compares real spacecraft scales in VR."
+    back: "SIMPLE: The user looks through real spacecraft sizes from small to big, then finishes.\n\nSAY: Start → Ingenuity (0.49 m) → Hubble (13.2 m) → Webb sunshield (21.2×14.2 m) → Done."
   },
   {
     id: "a1-url",
     track: "emergency",
     deck: "A1",
     front: "What’s the live A1 URL?",
-    back: "https://phyo991.github.io/hcd545-webxr/a1/ — open that in a WebXR-capable browser or phone for the demo."
+    back: "SIMPLE: Open this link for the live demo in a browser or phone.\n\nSAY: https://phyo991.github.io/hcd545-webxr/a1/"
   },
   {
     id: "a1-files",
     track: "emergency",
     deck: "A1",
     front: "Which project files should you be able to name?",
-    back: "my-interaction.js (go() flow), adapt.js (phoneBudget: PR=1, shadow 512, half sky), gaze.js (dwell/rearm), input.js (input chain), main.js (ENTER VR only after isSessionSupported)."
+    back: "SIMPLE: Know which file does which job so you can answer quick demo questions.\n\nSAY: my-interaction.js (go flow), adapt.js (phone budget), gaze.js (dwell/rearm), input.js (input chain), main.js (Enter VR after isSessionSupported)."
   },
   {
     id: "a1-phone",
     track: "emergency",
     deck: "A1",
     front: "Phone performance claim for the demo?",
-    back: "Target ≥30 fps stereo on phone; measured about ~60 fps on Android. Say the number you measured if asked."
+    back: "SIMPLE: On phone, aim for at least 30 fps stereo. Say the number you measured if asked.\n\nSAY: Target ≥30 fps stereo on phone; I measured about ~60 fps on Android."
   },
   {
     id: "a1-headset",
     track: "emergency",
     deck: "A1",
     front: "What if they ask about headset testing?",
-    back: "If you haven’t tested on a headset yet, say clearly: “not tested on headset.” Don’t invent a Quest result."
+    back: "SIMPLE: Be honest if you did not test on a headset. Do not invent a result.\n\nSAY: Not tested on headset yet — do not invent a Quest result."
   },
   {
     id: "a1-2min",
     track: "emergency",
     deck: "A1",
     front: "2-minute change ideas if they ask “what next?”",
-    back: "Tune the dwell default time, or add another size-check target. Small, demo-safe tweaks that show you know the interaction loop."
+    back: "SIMPLE: Offer a small, safe next step that shows you know the interaction loop.\n\nSAY: Tune the dwell default time, or add another size-check target."
   },
   {
     id: "a1-credits",
     track: "emergency",
     deck: "A1",
     front: "Credits / data sourcing for A1?",
-    back: "NASA models, self-hosted GLB files, no live API. Keeps the demo offline-safe and attribution clear."
+    back: "SIMPLE: Say where the 3D models came from and that they are hosted by you.\n\nSAY: NASA models, self-hosted GLB files, no live API."
   },
 
   /* ========== SLIDES: Lec1 Introduction to XR and VR ========== */

@@ -662,6 +662,63 @@ body {
   white-space: pre-line;
 }
 
+/* Emergency easy-learn layout: SIMPLE then highlighted SAY */
+.easy-back {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  white-space: normal;
+}
+
+.easy-block {
+  margin: 0;
+}
+
+.easy-label {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.easy-body {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+.easy-simple .easy-body {
+  color: var(--ink);
+  opacity: 0.92;
+}
+
+.easy-say {
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  background: var(--accent-dim);
+  border: 1px solid rgba(94, 234, 212, 0.35);
+}
+
+.easy-say .easy-label {
+  color: var(--accent);
+}
+
+.easy-say .easy-body {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.easy-why .easy-body {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
 .flip-hint {
   font-size: 1rem;
   color: var(--muted);
