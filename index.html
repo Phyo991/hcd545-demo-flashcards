@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a1224" />
+  <meta name="description" content="HCD-545 Demo Cards — flashcard study for A1/A2 demo prep" />
+  <title>HCD-545 Demo Cards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- Hero / start -->
+  <section id="hero" class="hero">
+    <p class="brand">HCD-545 Demo Cards</p>
+    <p class="tagline">Tap through VR concepts for your A1/A2 demo — no typing required.</p>
+    <button type="button" id="btn-start" class="btn-primary">Start studying</button>
+    <button type="button" id="btn-checklist" class="btn-ghost">What to memorize</button>
+  </section>
+
+  <!-- Memorize checklist -->
+  <section id="checklist" class="checklist hidden" aria-labelledby="checklist-title">
+    <header class="panel-header">
+      <h1 id="checklist-title">What to memorize</h1>
+      <button type="button" id="btn-back-hero" class="btn-text">← Back</button>
+    </header>
+    <ul class="checklist-list">
+      <li>WebXR, isSessionSupported, 3DoF vs 6DoF, inside-out tracking</li>
+      <li>Controller fallback, stereo, IPD, lenses, frame budget / late frames</li>
+      <li>OpenXR, input order (controller → hands → gaze → pointer)</li>
+      <li>Gaze dwell, re-arm, Midas touch, Fitts’s law, target ≥3°</li>
+      <li>Accessibility, Bowman’s five, Norman’s principles, poke/grab vs ray</li>
+      <li>Immersion vs presence, consistency, place illusion, scale/light/sound</li>
+      <li>Cybersickness comfort, FPS vs 1% low</li>
+      <li>My A1: size-check task, live URL, key files, phone FPS, credits</li>
+    </ul>
+    <button type="button" id="btn-start-from-list" class="btn-primary">Start studying</button>
+  </section>
+
+  <!-- Study app -->
+  <section id="study" class="study hidden">
+    <header class="study-header">
+      <p class="brand-sm">HCD-545 Demo Cards</p>
+      <button type="button" id="btn-show-list" class="btn-text">Checklist</button>
+    </header>
+
+    <div class="deck-chips" role="tablist" aria-label="Deck filter">
+      <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All</button>
+      <button type="button" class="chip" data-deck="S1" role="tab" aria-selected="false">S1</button>
+      <button type="button" class="chip" data-deck="S2" role="tab" aria-selected="false">S2</button>
+      <button type="button" class="chip" data-deck="S3" role="tab" aria-selected="false">S3</button>
+      <button type="button" class="chip" data-deck="A1" role="tab" aria-selected="false">My A1</button>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-count">0 / 0</span>
+        <span id="learning-count">0 still learning</span>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="card" class="card" tabindex="0" role="button" aria-label="Flashcard — tap to flip">
+      <div class="card-inner">
+        <div class="card-face card-front">
+          <span id="card-deck" class="card-deck-label">S1</span>
+          <p id="card-front-text" class="card-text"></p>
+          <span class="flip-hint">Tap to flip</span>
+        </div>
+        <div class="card-face card-back">
+          <span class="card-deck-label muted">Answer</span>
+          <p id="card-back-text" class="card-text"></p>
+          <span class="flip-hint">Tap to flip back</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="btn-prev" class="btn-secondary" aria-label="Previous card">Previous</button>
+      <button type="button" id="btn-next" class="btn-secondary" aria-label="Next card">Next</button>
+    </div>
+    <div class="controls controls-secondary">
+      <button type="button" id="btn-shuffle" class="btn-ghost-sm">Shuffle</button>
+      <button type="button" id="btn-know" class="btn-know">Know</button>
+      <button type="button" id="btn-learning" class="btn-learning">Still learning</button>
+    </div>
+  </section>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

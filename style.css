@@ -1,0 +1,431 @@
+:root {
+  --bg: #070d1a;
+  --bg-elev: #0e1830;
+  --ink: #e8eef8;
+  --muted: #8b9bb8;
+  --accent: #5eead4; /* electric cyan */
+  --accent-dim: rgba(94, 234, 212, 0.18);
+  --know: #5eead4;
+  --learning: #fbbf24;
+  --border: rgba(232, 238, 248, 0.12);
+  --radius: 16px;
+  --font-ui: "Syne", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -20%, #152248 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 80% 70%, rgba(94, 234, 212, 0.06) 0%, transparent 50%),
+    var(--bg);
+}
+
+.stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1px 1px at 28% 68%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1.5px 1.5px at 45% 18%, rgba(255, 255, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 62% 42%, rgba(255, 255, 255, 0.35), transparent),
+    radial-gradient(1.5px 1.5px at 78% 15%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 88% 58%, rgba(255, 255, 255, 0.4), transparent),
+    radial-gradient(1px 1px at 18% 88%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1.5px 1.5px at 55% 82%, rgba(255, 255, 255, 0.45), transparent),
+    radial-gradient(1px 1px at 35% 40%, rgba(94, 234, 212, 0.5), transparent),
+    radial-gradient(1px 1px at 70% 90%, rgba(94, 234, 212, 0.35), transparent);
+  opacity: 0.85;
+}
+
+.hero,
+.checklist,
+.study {
+  position: relative;
+  z-index: 1;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1.25rem 1.25rem calc(1.5rem + var(--safe-b));
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* —— Hero —— */
+.hero {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 8vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.tagline {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 22rem;
+}
+
+.btn-primary {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 1rem 1.75rem;
+  min-height: 52px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #041018;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 24px rgba(94, 234, 212, 0.35);
+}
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.75rem 0.25rem;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.btn-text {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 0.5rem 0;
+  min-height: 44px;
+}
+
+/* —— Checklist —— */
+.checklist {
+  min-height: 100dvh;
+  padding-top: 1.5rem;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.panel-header h1 {
+  font-family: var(--font-ui);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.checklist-list {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.checklist-list li {
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 2.25rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.checklist-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.9rem;
+  top: 1.15rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* —— Study —— */
+.study-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.brand-sm {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--ink);
+}
+
+.deck-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.chip {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 0.55rem 0.95rem;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip.active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.progress-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+#progress-count {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+
+/* —— Card —— */
+.card {
+  perspective: 1200px;
+  min-height: 280px;
+  margin-bottom: 1.25rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.card:focus-visible .card-face {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.35rem;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-height: 280px;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+.card-deck-label {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+
+.card-deck-label.muted {
+  color: var(--muted);
+}
+
+.card-text {
+  flex: 1;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.card-back .card-text {
+  font-size: 1.05rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.flip-hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.controls-secondary {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.btn-secondary,
+.btn-ghost-sm,
+.btn-know,
+.btn-learning {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.95rem;
+  min-height: 48px;
+  padding: 0.75rem 0.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn-secondary:active,
+.btn-ghost-sm:active,
+.btn-know:active,
+.btn-learning:active {
+  transform: scale(0.97);
+}
+
+.btn-secondary {
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--ink);
+}
+
+.btn-ghost-sm {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.btn-know {
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  background: var(--accent-dim);
+  color: var(--know);
+}
+
+.btn-learning {
+  border: 1px solid rgba(251, 191, 36, 0.4);
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--learning);
+}
+
+@media (min-width: 480px) {
+  .card,
+  .card-inner,
+  .card-face {
+    min-height: 320px;
+  }
+
+  .card-text {
+    font-size: 1.25rem;
+  }
+}
