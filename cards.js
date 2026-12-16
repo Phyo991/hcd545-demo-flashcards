@@ -6,7 +6,14 @@ window.FLASHCARDS = [
     track: "emergency",
     deck: "S1",
     front: "What is WebXR?",
-    back: "WebXR is a browser API for immersive VR/AR sessions. It lets a webpage enter an XR session, render stereo frames, and read headset/controller input without a native app install."
+    back: "WebXR is a browser API. It runs in a web page with no native app. One page works on phone and laptop, and on a headset if VR is supported.\n\nFor immersive VR, yes a headset. For phone mono or stereo, no."
+  },
+  {
+    id: "s1-webxr-headset",
+    track: "emergency",
+    deck: "S1",
+    front: "Do you need a headset for WebXR?",
+    back: "For immersive VR, yes a headset. For phone mono or stereo, no."
   },
   {
     id: "s1-issession",
@@ -247,6 +254,13 @@ window.FLASHCARDS = [
   },
 
   /* ========== SLIDES: Lec1 Introduction to XR and VR ========== */
+  {
+    id: "lec1-webxr",
+    track: "slides",
+    deck: "Lec1",
+    front: "What is WebXR?",
+    back: "WebXR is a browser API. It runs in a web page with no native app. One page works on phone and laptop, and on a headset if VR is supported.\n\nFor immersive VR, yes a headset. For phone mono or stereo, no."
+  },
   {
     id: "lec1-key",
     track: "slides",
