@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a1224" />
+  <meta name="theme-color" content="#070d1a" />
   <meta name="description" content="HCD-545 Demo Cards — Emergency demo prep + lecture flashcards" />
   <title>HCD-545 Demo Cards</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -13,11 +13,20 @@
 </head>
 <body>
   <div class="stars" aria-hidden="true"></div>
+  <div id="pulse" class="pulse" aria-hidden="true"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
 
-  <!-- Home: pick a track -->
+  <!-- Home -->
   <section id="hero" class="hero">
     <p class="brand">HCD-545 Demo Cards</p>
-    <p class="tagline">Two separate tracks — pick one. Tap to flip. No typing.</p>
+    <p class="tagline">Pick a track. Tap to flip. No typing.</p>
+
+    <div id="continue-wrap" class="continue-wrap hidden">
+      <button type="button" id="btn-continue" class="btn-continue">
+        <span class="btn-continue-label">Continue</span>
+        <span id="continue-sub" class="btn-continue-sub"></span>
+      </button>
+    </div>
 
     <div class="track-picks">
       <button type="button" id="btn-emergency" class="btn-track btn-emergency">
@@ -26,15 +35,36 @@
       </button>
       <button type="button" id="btn-slides" class="btn-track btn-slides">
         <span class="btn-track-label">From slides</span>
-        <span class="btn-track-sub">Lecture recaps &amp; exit questions · Lec1–Lec6</span>
+        <span class="btn-track-sub">Lecture wording · Lec1–Lec6 exit questions</span>
       </button>
-      <button type="button" id="btn-all" class="btn-ghost">Study all (optional)</button>
     </div>
 
     <div class="checklist-links">
       <button type="button" id="btn-check-emergency" class="btn-ghost">Emergency checklist</button>
       <button type="button" id="btn-check-slides" class="btn-ghost">Slides checklist</button>
     </div>
+  </section>
+
+  <!-- Emergency deck picker -->
+  <section id="pick-emergency" class="deck-pick hidden" aria-labelledby="pick-em-title">
+    <header class="panel-header">
+      <h1 id="pick-em-title">Emergency</h1>
+      <button type="button" class="btn-text btn-back-home">← Home</button>
+    </header>
+    <p class="pick-lead">One deck at a time. Numbers = still learning.</p>
+    <div id="deck-list-emergency" class="deck-list" role="list"></div>
+    <button type="button" id="btn-check-em-from-pick" class="btn-ghost pick-check">Emergency checklist</button>
+  </section>
+
+  <!-- Slides deck picker -->
+  <section id="pick-slides" class="deck-pick hidden" aria-labelledby="pick-sl-title">
+    <header class="panel-header">
+      <h1 id="pick-sl-title">From slides</h1>
+      <button type="button" class="btn-text btn-back-home">← Home</button>
+    </header>
+    <p class="pick-lead">Answers use lecture terms. Numbers = still learning.</p>
+    <div id="deck-list-slides" class="deck-list" role="list"></div>
+    <button type="button" id="btn-check-sl-from-pick" class="btn-ghost pick-check">Slides checklist</button>
   </section>
 
   <!-- Emergency memorize list -->
@@ -54,7 +84,7 @@
       <li>Cybersickness comfort, FPS vs 1% low</li>
       <li>My A1: size-check task, live URL, key files, phone FPS, credits</li>
     </ul>
-    <button type="button" id="btn-start-emergency-from-list" class="btn-primary">Start Emergency</button>
+    <button type="button" id="btn-start-emergency-from-list" class="btn-primary">Open Emergency decks</button>
   </section>
 
   <!-- Slides memorize list -->
@@ -63,7 +93,7 @@
       <h1 id="check-sl-title">Slides checklist</h1>
       <button type="button" class="btn-text btn-back-home">← Home</button>
     </header>
-    <p class="checklist-lead">Key message per week + exit-question topics.</p>
+    <p class="checklist-lead">Key message per week + exit-question topics — say slide terms aloud.</p>
     <ul class="checklist-list">
       <li><strong>Lec1</strong> — XR umbrella; immersion ≠ presence; VR loop. Exit: presence vs immersion; lowest AIP axis</li>
       <li><strong>Lec2</strong> — Depth cues, VAC, frame budget, sensory conflict. Exit: menu at 30 cm; late frame turning vs objects</li>
@@ -72,84 +102,77 @@
       <li><strong>Lec5</strong> — Bowman’s five; ray/poke/grab; hands limits; UI distance. Exit: name the task; buttons that miss</li>
       <li><strong>Lec6</strong> — Place/plausibility; scale/light/sound; avg vs 1% low. Exit: stutter toward the window</li>
     </ul>
-    <button type="button" id="btn-start-slides-from-list" class="btn-primary">Start From slides</button>
+    <button type="button" id="btn-start-slides-from-list" class="btn-primary">Open From slides decks</button>
   </section>
 
-  <!-- Study app -->
+  <!-- Study mode -->
   <section id="study" class="study hidden">
     <header class="study-header">
-      <p class="brand-sm" id="study-track-label">HCD-545</p>
+      <div class="study-title-block">
+        <p class="brand-sm" id="study-track-label">HCD-545</p>
+        <p class="deck-sm" id="study-deck-label"></p>
+      </div>
       <div class="study-header-actions">
-        <button type="button" id="btn-show-list" class="btn-text">Checklist</button>
+        <button type="button" id="btn-decks" class="btn-text">Decks</button>
         <button type="button" id="btn-home" class="btn-text">Home</button>
       </div>
     </header>
 
-    <div id="chip-group-emergency" class="deck-chips hidden" role="tablist" aria-label="Emergency decks">
-      <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All Emergency</button>
-      <button type="button" class="chip" data-deck="S1" role="tab" aria-selected="false">S1</button>
-      <button type="button" class="chip" data-deck="S2" role="tab" aria-selected="false">S2</button>
-      <button type="button" class="chip" data-deck="S3" role="tab" aria-selected="false">S3</button>
-      <button type="button" class="chip" data-deck="A1" role="tab" aria-selected="false">My A1</button>
-    </div>
-
-    <div id="chip-group-slides" class="deck-chips hidden" role="tablist" aria-label="Lecture decks">
-      <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All Lec</button>
-      <button type="button" class="chip" data-deck="Lec1" role="tab" aria-selected="false">Lec1</button>
-      <button type="button" class="chip" data-deck="Lec2" role="tab" aria-selected="false">Lec2</button>
-      <button type="button" class="chip" data-deck="Lec3" role="tab" aria-selected="false">Lec3</button>
-      <button type="button" class="chip" data-deck="Lec4" role="tab" aria-selected="false">Lec4</button>
-      <button type="button" class="chip" data-deck="Lec5" role="tab" aria-selected="false">Lec5</button>
-      <button type="button" class="chip" data-deck="Lec6" role="tab" aria-selected="false">Lec6</button>
-    </div>
-
-    <div id="chip-group-all" class="deck-chips hidden" role="tablist" aria-label="All decks">
-      <button type="button" class="chip active" data-deck="all" role="tab" aria-selected="true">All</button>
-      <button type="button" class="chip" data-deck="S1" role="tab" aria-selected="false">S1</button>
-      <button type="button" class="chip" data-deck="S2" role="tab" aria-selected="false">S2</button>
-      <button type="button" class="chip" data-deck="S3" role="tab" aria-selected="false">S3</button>
-      <button type="button" class="chip" data-deck="A1" role="tab" aria-selected="false">My A1</button>
-      <button type="button" class="chip" data-deck="Lec1" role="tab" aria-selected="false">Lec1</button>
-      <button type="button" class="chip" data-deck="Lec2" role="tab" aria-selected="false">Lec2</button>
-      <button type="button" class="chip" data-deck="Lec3" role="tab" aria-selected="false">Lec3</button>
-      <button type="button" class="chip" data-deck="Lec4" role="tab" aria-selected="false">Lec4</button>
-      <button type="button" class="chip" data-deck="Lec5" role="tab" aria-selected="false">Lec5</button>
-      <button type="button" class="chip" data-deck="Lec6" role="tab" aria-selected="false">Lec6</button>
+    <div class="study-toolbar">
+      <label class="toggle" title="Only cards not marked Know">
+        <input type="checkbox" id="toggle-still" checked />
+        <span>Still learning only</span>
+      </label>
+      <button type="button" id="btn-shuffle" class="btn-ghost-sm">Shuffle</button>
     </div>
 
     <div class="progress-wrap">
       <div class="progress-meta">
-        <span id="progress-count">0 / 0</span>
-        <span id="learning-count">0 still learning</span>
+        <span id="progress-count">0 left</span>
+        <span id="learning-count">0 / 0 known</span>
       </div>
       <div class="progress-track" aria-hidden="true">
         <div id="progress-fill" class="progress-fill"></div>
       </div>
     </div>
 
-    <div id="card" class="card" tabindex="0" role="button" aria-label="Flashcard — tap to flip">
-      <div class="card-inner">
-        <div class="card-face card-front">
-          <span id="card-deck" class="card-deck-label">S1</span>
-          <p id="card-front-text" class="card-text"></p>
-          <span class="flip-hint">Tap to flip</span>
+    <div id="study-main" class="study-main">
+      <div id="card" class="card" tabindex="0" role="button" aria-label="Flashcard — tap to flip">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <span id="card-deck" class="card-deck-label">S1</span>
+            <p id="card-front-text" class="card-text"></p>
+            <span class="flip-hint">Tap card to flip</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-deck-label muted">Answer</span>
+            <p id="card-back-text" class="card-text card-answer"></p>
+            <span class="flip-hint">Tap to flip back</span>
+          </div>
         </div>
-        <div class="card-face card-back">
-          <span class="card-deck-label muted">Answer</span>
-          <p id="card-back-text" class="card-text"></p>
-          <span class="flip-hint">Tap to flip back</span>
+      </div>
+
+      <div id="empty-state" class="empty-state hidden">
+        <p class="empty-title" id="empty-title">This deck is done</p>
+        <p class="empty-sub" id="empty-sub">Nice work. Pick another deck?</p>
+        <div class="empty-actions">
+          <button type="button" id="btn-empty-decks" class="btn-primary">Back to decks</button>
+          <button type="button" id="btn-empty-reset" class="btn-ghost">Reset this deck</button>
+          <button type="button" id="btn-empty-other" class="btn-ghost">Study Emergency?</button>
         </div>
       </div>
     </div>
 
-    <div class="controls">
-      <button type="button" id="btn-prev" class="btn-secondary" aria-label="Previous card">Previous</button>
-      <button type="button" id="btn-next" class="btn-secondary" aria-label="Next card">Next</button>
-    </div>
-    <div class="controls controls-secondary">
-      <button type="button" id="btn-shuffle" class="btn-ghost-sm">Shuffle</button>
-      <button type="button" id="btn-know" class="btn-know">Know</button>
-      <button type="button" id="btn-learning" class="btn-learning">Still learning</button>
+    <div id="study-dock" class="study-dock">
+      <div class="dock-nav">
+        <button type="button" id="btn-prev" class="btn-dock" aria-label="Previous card">Prev</button>
+        <button type="button" id="btn-flip" class="btn-dock btn-flip" aria-label="Flip card">Flip</button>
+        <button type="button" id="btn-next" class="btn-dock" aria-label="Next card">Next</button>
+      </div>
+      <div id="mark-row" class="dock-mark hidden">
+        <button type="button" id="btn-learning" class="btn-learning">Still learning</button>
+        <button type="button" id="btn-know" class="btn-know">Know</button>
+      </div>
     </div>
   </section>
 

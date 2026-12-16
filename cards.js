@@ -251,150 +251,150 @@ window.FLASHCARDS = [
     id: "lec1-key",
     track: "slides",
     deck: "Lec1",
-    front: "Week 1 key message — what should you remember?",
-    back: "XR is the umbrella for AR, MR, and VR on one continuum. Immersion is what the system provides; presence is what the user feels. A VR system is a loop: tracking → application → rendering → display."
+    front: "From the lecture: continuum, presence, a VR loop — say the three headlines.",
+    back: "XR family: AR, MR and VR are points on one continuum. XR is the umbrella term.\nImmersion is what the system provides. Presence is what the user feels.\nA VR system is a loop: tracking → application → rendering → display."
   },
   {
-    id: "lec1-xr-umbrella",
+    id: "lec1-xr-family",
     track: "slides",
     deck: "Lec1",
-    front: "XR vs AR vs MR vs VR?",
-    back: "XR is the umbrella, not a fourth technology. AR adds virtual things to the real world. MR blends real and virtual so they interact. VR: the whole scene is virtual."
+    front: "XR vs AR vs MR vs VR — slide wording?",
+    back: "XR is the umbrella term — not a fourth technology.\nAR adds virtual things to the real world.\nMR blends real and virtual so they interact.\nVR: the whole scene is virtual."
   },
   {
     id: "lec1-continuum",
     track: "slides",
     deck: "Lec1",
     front: "How can one headset slide along the continuum?",
-    back: "Quest 3 is a VR headset with colour passthrough. Software can show a real room, passthrough + virtual objects (MR), or a fully virtual scene (VR)."
+    back: "Quest 3 is a VR headset with colour passthrough.\nSoftware can show the real room, passthrough + virtual objects (MR), or a fully virtual scene (VR).\nSame hardware; different points on the continuum."
   },
   {
     id: "lec1-immersion-presence",
     track: "slides",
     deck: "Lec1",
     front: "Immersion is not presence — instructor wording?",
-    back: "Immersion: a property of the technology (FOV, tracking, resolution, audio) — objective. Presence: a property of the user — the feeling of being there while the body is elsewhere."
+    back: "Immersion: a property of the technology — field of view, tracking, resolution, audio. Objective.\nPresence: a property of the user — the feeling of being there while the body is elsewhere."
   },
   {
     id: "lec1-presence-factors",
     track: "slides",
     deck: "Lec1",
-    front: "Name four factors that influence presence.",
-    back: "Vividness (detailed sensory input), interactivity (environment responds), a virtual body/avatar, and consistency of sensory cues."
+    front: "Factors that influence presence (four from the slide)?",
+    back: "Vividness — detailed sensory input.\nInteractivity — the environment responds to your actions.\nA virtual body — a visible body or avatar.\nConsistency — consistent sensory cues."
   },
   {
     id: "lec1-vr-loop",
     track: "slides",
     deck: "Lec1",
     front: "What are the four stages of the VR loop?",
-    back: "Tracking → Application → Rendering → Display. Example: viewer pose / phone orientation → your animation loop → WebGLRenderer → headset compositor or phone screen."
+    back: "Tracking → Application → Rendering → Display.\nExample: viewer pose / phone orientation → your animation loop → WebGLRenderer → headset compositor or phone screen."
   },
   {
     id: "lec1-issession",
     track: "slides",
     deck: "Lec1",
-    front: "isSessionSupported('immersive-vr') — true, false, undefined?",
-    back: "true: browser reports VR support (emulator or headset). false: WebXR present but no VR device (laptop alone). undefined: no WebXR at all (e.g. iPhone)."
+    front: "await navigator.xr?.isSessionSupported('immersive-vr') — true, false, undefined?",
+    back: "true: the browser reports VR support (the emulator, a headset).\nfalse: WebXR, but no VR device (a laptop alone).\nundefined: no WebXR at all (iPhone)."
   },
   {
     id: "lec1-emulator",
     track: "slides",
     deck: "Lec1",
-    front: "What can the WebXR emulator NOT show?",
-    back: "Real tracking, comfort, lens optics / FOV, and true headset latency. Mouse stands in for head movement; laptop timing is not headset timing."
+    front: "What the emulator cannot show?",
+    back: "Real tracking — mouse input stands in for head movement.\nComfort — test comfort on the target headset.\nLens optics — lenses and field of view are not reproduced.\nTrue latency — laptop timing is not headset timing."
   },
   {
     id: "lec1-exit-presence",
     track: "slides",
     deck: "Lec1",
-    front: "Exit Q: Same headset; one felt on the ledge, one saw a game. Immersion or presence?",
-    back: "Presence. Same headset means the same immersion (technology). The difference is what each user felt — presence."
+    front: "Exit Q: Two users wear the same headset. One felt on the ledge, the other saw a game. Immersion or presence? Explain.",
+    back: "Presence.\nSame headset → same immersion (a property of the technology).\nThe difference is what each user felt — presence (a property of the user)."
   },
   {
     id: "lec1-exit-aip",
     track: "slides",
     deck: "Lec1",
-    front: "Exit Q: Phone 3D room follows head turns — lowest AIP axis, and how raise it?",
-    back: "Interaction is lowest (you can look, not really act on the world). Raise it by adding selection/manipulation — e.g. gaze dwell, tap, or controllers. (AIP = Autonomy, Interaction, Presence.)"
+    front: "Exit Q: Your phone shows a 3D room that follows your head turns. Which AIP axis is lowest, and what one feature would raise it?",
+    back: "Interaction is lowest — you can look, not really act on the world.\nRaise it with selection / manipulation: gaze dwell, tap, or controllers.\n(AIP = Autonomy, Interaction, Presence — Zeltzer’s AIP cube.)"
   },
 
-  /* ========== SLIDES: Lec2 Perception Principles ========== */
+  /* ========== SLIDES: Lec2 Perception Principles for VR ========== */
   {
     id: "lec2-key",
     track: "slides",
     deck: "Lec2",
-    front: "Week 2 key message — what should you remember?",
-    back: "Depth needs monocular + binocular cues; stereo is strongest up close. VAC tires the eyes. Stay in the frame budget. Sensory conflict drives cybersickness — snap, teleport, vignette help."
+    front: "Week 2 headlines — depth, VAC, frame budget, cybersickness?",
+    back: "Depth: monocular + binocular cues; stereo is strongest up close.\nVAC: vergence-accommodation conflict tires the eyes.\nFrame budget = 1000 ms ÷ refresh rate — stay inside it.\nSensory conflict: eyes see motion, inner ear feels none — snap, teleport, vignette."
   },
   {
-    id: "lec2-depth-cues",
+    id: "lec2-depth",
     track: "slides",
     deck: "Lec2",
-    front: "Monocular vs binocular depth cues — name examples.",
-    back: "Monocular: pictorial (size, perspective, occlusion, texture, shading, haze), motion parallax, accommodation. Binocular: disparity and vergence. Headsets with tracking add/strengthen parallax and stereo."
+    front: "Depth cues — monocular vs binocular (slide list)?",
+    back: "Monocular (one eye): pictorial — relative size, perspective, occlusion, texture, shading, haze; motion parallax; accommodation.\nBinocular (two eyes): disparity; vergence.\nA headset with head tracking adds / strengthens parallax and stereo."
   },
   {
-    id: "lec2-parallax-dof",
+    id: "lec2-parallax",
     track: "slides",
     deck: "Lec2",
-    front: "Why does motion parallax need head position (6DoF)?",
-    back: "Phone 3DoF only knows orientation — turning barely moves the viewpoint. 6DoF tracks position, so leaning moves near objects across the view faster than far ones."
+    front: "Motion parallax — why does it need head position (6DoF)?",
+    back: "Near things move across the view faster than far ones when the head moves.\nPhone 3DoF: orientation only — turning barely moves the viewpoint.\n6DoF: position tracked — leaning gives real motion parallax."
   },
   {
-    id: "lec2-ipd-size",
+    id: "lec2-ipd",
     track: "slides",
     deck: "Lec2",
     front: "If rendered IPD is larger than yours, how does the world look?",
-    back: "The world looks smaller. If rendered IPD is smaller than yours, the world looks larger. Adults ~55–70 mm; common default 64 mm."
+    back: "Rendered IPD larger than yours → the world looks smaller.\nRendered IPD smaller than yours → the world looks larger.\nIPD about 64 mm on the slide; adults roughly 55–70 mm."
   },
   {
     id: "lec2-vac",
     track: "slides",
     deck: "Lec2",
     front: "What is the vergence-accommodation conflict (VAC)?",
-    back: "In a headset, eyes aim (vergence) at a near virtual object but focus (accommodate) on the screen image ~1 m away. Distances disagree — eyes tire faster than in a real room."
+    back: "Real world: eyes aim and focus at the same distance — both agree.\nVR headset: eyes aim (vergence) at a near virtual object, but focus (accommodate) on the screen image at about 1 m.\nThe distances disagree — VAC."
   },
   {
     id: "lec2-vac-design",
     track: "slides",
     deck: "Lec2",
-    front: "How do you design around the VAC?",
-    back: "Put UI/text at about 1–3 m. Avoid long near work closer than ~0.5 m. Avoid fast near-to-far depth changes. Most consumer headsets have one fixed focus."
+    front: "Designing around the VAC — three slide rules?",
+    back: "UI at 1 to 3 m — menus and text where focus and aim are close, not near the face.\nShort near views — avoid long reading closer than about 0.5 m.\nSlow changes in depth — avoid fast near-to-far changes.\nMost consumer headsets have one fixed focus."
   },
   {
     id: "lec2-mtp-budget",
     track: "slides",
     deck: "Lec2",
-    front: "Motion-to-photon target and frame budgets (60/72/90/120 Hz)?",
-    back: "Widely cited MTP target: below ~20 ms. Frame budget = 1000 ÷ Hz → 16.7 / 13.9 / 11.1 / 8.3 ms. Meta’s interactive Quest minimum often cited at 72 Hz."
+    front: "Motion-to-photon target and frame budgets (60 / 72 / 90 / 120 Hz)?",
+    back: "Motion-to-photon latency: a widely cited target is below about 20 ms.\nFrame budget = 1000 ms ÷ refresh rate.\n60 Hz → 16.7 ms · 72 Hz → 13.9 ms (Meta’s minimum for interactive Quest apps) · 90 Hz → 11.1 ms · 120 Hz → 8.3 ms."
   },
   {
-    id: "lec2-timewarp",
+    id: "lec2-reprojection",
     track: "slides",
     deck: "Lec2",
-    front: "What can timewarp / reprojection correct — and what can’t it?",
-    back: "It shifts a finished frame to the newest head pose (rotation; with depth, small head moves). It cannot correctly move objects that animate on their own — those still judder."
+    front: "Timewarp / reprojection — what can it correct, and what can’t it?",
+    back: "Timewarp: just before display, the compositor shifts the finished frame to the newest head pose.\nIt corrects head rotation and, with depth, small head movements.\nIt cannot move objects that animate on their own — those still judder."
   },
   {
-    id: "lec2-sensory-conflict",
+    id: "lec2-cybersickness",
     track: "slides",
     deck: "Lec2",
-    front: "Sensory conflict theory in one sentence + comfort tools?",
-    back: "Eyes see motion (optic flow) while the inner ear feels none → nausea/dizziness. Reduce with snap turn, teleport, comfort vignette, steady frame rate, and a stable reference (floor/horizon/cockpit)."
+    front: "Sensory conflict + design that reduces discomfort?",
+    back: "Eyes see motion (optic flow); the inner ear feels none → cybersickness.\nSnap turn and teleport — remove continuous motion between two views.\nComfort vignette — darken the edges during motion.\nSteady frame rate — a stable rate matters more than a high but uneven one.\nStable reference and choice — floor, horizon or cockpit; comfort settings the user can change."
   },
   {
     id: "lec2-exit-menu",
     track: "slides",
     deck: "Lec2",
-    front: "Exit Q: Menu floats 30 cm from the face — two problems and fixes?",
-    back: "1) VAC / eye strain — move UI to ~1–3 m. 2) Uncomfortable/near focus and FOV clutter — keep menus out of the face zone; avoid long near reading. (Also harder stereo/IPD comfort.)"
+    front: "Exit Q: A menu floats 30 cm from the face. Name two problems and a fix for each.",
+    back: "Problem 1: VAC / eye strain — eyes aim near but focus on the screen image ~1 m. Fix: place UI at 1 to 3 m.\nProblem 2: long near reading / face-zone clutter. Fix: short near views; keep menus out of the face zone."
   },
   {
     id: "lec2-exit-late",
     track: "slides",
     deck: "Lec2",
-    front: "Exit Q: 72 Hz app but one frame takes 20 ms — turning vs moving object?",
-    back: "Turning: compositor reprojects the old frame to the new pose, so head turns can still look smooth. Moving objects (and your own motion) stutter / judder because timewarp can’t animate them."
+    front: "Exit Q: App targets 72 Hz but one frame takes 20 ms. What do you see when turning vs when an object moves?",
+    back: "Turning: compositor re-projects the old frame to the new head pose — turning can still look smooth.\nMoving objects (and your own movement): stutter / judder — timewarp cannot animate them."
   },
 
   /* ========== SLIDES: Lec3 Controller-Free and Accessible VR ========== */
@@ -402,85 +402,85 @@ window.FLASHCARDS = [
     id: "lec3-key",
     track: "slides",
     deck: "Lec3",
-    front: "Week 3 key message — what should you remember?",
-    back: "Gaze + dwell selects without a controller; re-arm stops double-fires. Measure targets in degrees (≥~3°). Teleport cuts sensory conflict. Input fallback: controller → hand → gaze → pointer. Design with XAUR."
+    front: "Week 3 headlines — gaze, Fitts, teleport, XAUR, fallback?",
+    back: "Gaze + dwell: look until the ring fills; re-arm stops a double click.\nMeasure targets in degrees — common guideline ≥ about 3°.\nTeleport: no flow of motion → less sensory conflict than smooth movement.\nInput fallback chain: controller → hand → gaze → pointer.\nDesign with XAUR (W3C XR Accessibility User Requirements)."
   },
   {
-    id: "lec3-gaze-types",
+    id: "lec3-gaze",
     track: "slides",
     deck: "Lec3",
     front: "Head gaze vs eye gaze?",
-    back: "Head gaze: a ray from the middle of the view with a reticle — works on phone, viewer, every headset. Eye gaze: eye tracking — faster/more precise, needs hardware + consent (e.g. Vision Pro: look then pinch)."
+    back: "Head gaze: a ray straight out of the middle of the view, marked by a reticle. Works on phone, viewer, every headset. Lab 3 uses it.\nEye gaze: eye tracking — faster and more precise; needs headset + consent. Vision Pro: look, then pinch."
   },
   {
-    id: "lec3-dwell-rearm",
+    id: "lec3-dwell",
     track: "slides",
     deck: "Lec3",
-    front: "Lab 3 default dwell and re-arm times?",
-    back: "Dwell 1.2 s (user can set 0.5–3 s). Re-arm 0.6 s with no new activation so one long look is not a double click. Looking away empties the ring and resets the timer."
+    front: "Dwell: Lab 3 default times?",
+    back: "Dwell 1.2 s by default (user can set 0.5 to 3 s).\nRe-arm 0.6 s with no new activation — one long look is not a double click.\nLook away: the ring empties, the timer goes back to 0."
   },
   {
     id: "lec3-midas",
     track: "slides",
     deck: "Lec3",
-    front: "Midas touch — four mitigations from the slides?",
-    back: "Show progress (ring fills), let the user set dwell, re-arm after each activation, and keep risky actions (Exit/Delete) apart or require a second target."
+    front: "The Midas touch — four mitigations from the slide?",
+    back: "Show progress — a ring fills so you can look away in time.\nLet the user set the dwell.\nRe-arm after each activation.\nKeep risky actions apart — Exit or Delete away, or ask for a second target."
   },
   {
-    id: "lec3-fitts-angle",
+    id: "lec3-fitts",
     track: "slides",
     deck: "Lec3",
     front: "Fitts’s law + why measure targets in degrees?",
-    back: "MT rises with distance/width ratio (index of difficulty). Size in meters stays fixed when you move; angular size changes. Guideline for gaze targets: at least about 3°."
+    back: "MT = a + b log₂(D/W + 1). Higher index of difficulty → slower, harder target.\nBigger W or smaller D → lower ID.\nSize in meters stays the same when you move; size in degrees does not.\nCommon guideline for gaze targets: at least about 3°."
   },
   {
     id: "lec3-teleport",
     track: "slides",
     deck: "Lec3",
-    front: "Teleport vs smooth movement for comfort?",
-    back: "Smooth: continuous optic flow while the body is still → sensory conflict. Teleport: fade/blink with no flow between start and pad → much less conflict; cost is possible disorientation. Offer more than one way to move."
+    front: "Teleport or smooth movement — sensory conflict?",
+    back: "Smooth movement: the view flows for the whole trip — eyes see motion, inner ear feels none: sensory conflict.\nTeleport (blink): fade / move / fade in — no flow between start and pad → much less conflict.\nCost of teleport: you can lose track of where you are. Offer more than one way to move."
   },
   {
-    id: "lec3-hrtf",
+    id: "lec3-audio",
     track: "slides",
     deck: "Lec3",
     front: "ITD, ILD, and HRTF — what does each do?",
-    back: "ITD: near ear hears first (mainly <~1 kHz). ILD: head shadows the far ear (mainly >~1.5 kHz). Together they give left/right; HRTF (outer-ear filtering) adds front/back/up/down. Binaural needs headphones."
+    back: "ITD: near ear hears first (mainly below ~1 kHz).\nILD: head shadows the far ear (mainly above ~1.5 kHz).\nTogether → left/right. HRTF (outer-ear filtering) → front/back/up/down.\nBinaural needs headphones."
   },
   {
     id: "lec3-fallback",
     track: "slides",
     deck: "Lec3",
-    front: "Input fallback chain (exact order)?",
-    back: "1 Controller (ray + trigger) → 2 Hand (pinch) → 3 Gaze (dwell ring) → 4 Pointer (click/tap). Same actions behind every input; page rechecks when devices connect/disconnect."
+    front: "The input fallback chain — exact order?",
+    back: "1 Controller — ray and trigger\n2 Hand — pinch\n3 Gaze — look until the ring fills\n4 Pointer — click or tap\nSame actions behind every input. Page checks again when an input connects or disconnects."
   },
   {
     id: "lec3-xaur",
     track: "slides",
     deck: "Lec3",
-    front: "Name key XAUR needs from the lecture.",
-    back: "Motion-agnostic input, large targets, adjustable interaction speed, colour/contrast, safe harbor, avoid sickness triggers, spatial audio + mono option, and captions."
+    front: "XAUR needs from the lecture (name key ones)?",
+    back: "Motion-agnostic input (need 2).\nTarget size (need 4) — large targets with space.\nColor and contrast (need 6).\nSafe harbor (need 11).\nInteraction speed (need 15) — timings can be changed.\nSickness triggers (need 16).\nAudio / mono (needs 17, 18).\nCaptions (need 19)."
   },
   {
     id: "lec3-safe-harbor",
     track: "slides",
     deck: "Lec3",
-    front: "What is the safe-harbor dock in Lab 3?",
-    back: "Look down ~45° for Pause, Restart, Exit. Dock follows the body (not head) so you can bring it into view. Still works when dwell is off/paused or a controller is connected."
+    front: "Safe harbor: a way out by gaze?",
+    back: "Look down about 45°: Pause, Restart and Exit.\nThe dock follows your body, not your head — bring it to the middle of the view.\nStill works when gaze activation is off, paused, or a controller is connected."
   },
   {
     id: "lec3-exit-tremor",
     track: "slides",
     deck: "Lec3",
-    front: "Exit Q: Head tremor can’t select 3° buttons — three changes, least→most work?",
-    back: "Least: increase target size / spacing. Then: longer dwell or another input (controller/tap). Most: redesign interaction (e.g. bigger panels, snap-to-target, or non-gaze primary path)."
+    front: "Exit Q: Head tremor — cannot select 3° buttons. Name three changes, least work to most.",
+    back: "Least: increase target size / spacing.\nThen: longer dwell or another input (controller / tap).\nMost: redesign the interaction — bigger panels, snap-to-target, or a non-gaze primary path."
   },
   {
     id: "lec3-exit-seated",
     track: "slides",
     deck: "Lec3",
     front: "Exit Q: Seated, sound off — find the speaker? Leave without a controller?",
-    back: "Yes: captions give direction/distance for the hum. Leave via the safe-harbor dock (look down → Exit/Pause) by gaze — no controller needed."
+    back: "Yes: captions — the hum’s caption also gives direction and distance.\nLeave via the safe-harbor dock (look down → Exit / Pause) by gaze — no controller needed."
   },
 
   /* ========== SLIDES: Lec4 VR Hardware and SDKs ========== */
@@ -488,78 +488,78 @@ window.FLASHCARDS = [
     id: "lec4-key",
     track: "slides",
     deck: "Lec4",
-    front: "Week 4 key message — what should you remember?",
-    back: "Displays + lenses shape FOV and sharpness. Inside-out tracking (cameras + IMU) fails in dark/out of view. OpenXR = one API for many headsets. Build core in XRI; Meta SDK only when you need a named Quest feature."
+    front: "Week 4 headlines — optics, tracking, OpenXR, XRI vs Meta?",
+    back: "Displays + lenses shape FOV and sharpness.\nInside-out tracking: cameras + IMU; fails in dark / out of view.\nOpenXR: one standard API — N + M instead of N × M.\nRule of thumb: build the core in XRI; Meta only when you can name a feature XRI does not give."
   },
   {
     id: "lec4-lenses",
     track: "slides",
     deck: "Lec4",
     front: "Fresnel vs pancake lenses?",
-    back: "Fresnel (Quest 2/3S): thin/cheap/light but god rays. Pancake (Quest 3): light folds three times → slimmer/sharper edges but much brightness lost. Renderer pre-distorts (barrel) so the lens looks straight."
+    back: "Fresnel (Quest 2, Quest 3S): thin rings — cheap and light, but stray light: god rays; deeper headset.\nPancake (Quest 3): light crosses the gap three times — slimmer and sharper at the edges, but much of the light is lost.\nRenderer pre-distorts (barrel) so the lens looks straight."
   },
   {
-    id: "lec4-fov-ppd",
+    id: "lec4-fov",
     track: "slides",
     deck: "Lec4",
     front: "FOV vs resolution trade-off?",
-    back: "For a fixed panel, wider FOV → fewer pixels per degree → fine text harder. Quest 3: 2064×2208 per eye. More pixels or more degrees both cost GPU work."
+    back: "For a fixed panel, wider FOV → fewer pixels per degree → fine text harder.\nQuest 3: 2064 × 2208 pixels per eye.\nMore pixels or more degrees both cost GPU work."
   },
   {
     id: "lec4-tracking",
     track: "slides",
     deck: "Lec4",
     front: "Outside-in vs inside-out tracking?",
-    back: "Outside-in: room base stations (e.g. Lighthouse) — accurate, fixed room. Inside-out: cameras on the headset (Quest 3) — works anywhere with light/texture; no extra hardware."
+    back: "Outside-in: room base stations (e.g. Lighthouse) — accurate, fixed room.\nInside-out: cameras on the headset (Quest 3) — works anywhere with light and texture; no extra hardware."
   },
   {
-    id: "lec4-slam-imu",
+    id: "lec4-slam",
     track: "slides",
     deck: "Lec4",
-    front: "SLAM + IMU — what does each contribute?",
-    back: "Cameras + SLAM build a map and localize many times/sec. IMU samples accel/rotation hundreds of times/sec and fills gaps between camera frames. Fusion → 6DoF head pose every frame."
+    front: "SLAM and the IMU — what does each contribute?",
+    back: "Headset cameras + SLAM: build a map and find yourself in it (tens of times a second).\nIMU: acceleration and rotation, hundreds of times a second — fills gaps between camera frames.\nFusion → 6DoF head pose every frame.\nController lights + controller IMU → 6DoF controller poses."
   },
   {
-    id: "lec4-tracking-fail",
+    id: "lec4-fail",
     track: "slides",
     deck: "Lec4",
     front: "When does Quest tracking fail — design rule?",
-    back: "Dark rooms, blank walls, mirrors/glass, fast motion; controller behind the back drifts/freezes after IMU guess. Design rule: keep important actions where cameras can see the controllers."
+    back: "Fails: dark rooms, blank walls, mirrors/glass, fast motion; controller behind the back drifts or freezes after IMU guess.\nDesign rule: keep important actions where cameras can see the controllers.\nCollect only what the experience needs — do not save raw tracking logs that could identify a tester."
   },
   {
     id: "lec4-openxr",
     track: "slides",
     deck: "Lec4",
     front: "Why OpenXR? What problem does it solve?",
-    back: "Before: N apps × M headset APIs. After: each app and each runtime speak one standard (Khronos OpenXR 1.0, 2019). One project can target Quest, Galaxy XR, etc."
+    back: "Before: N apps × M headset APIs.\nAfter: each app and each runtime speak one standard (Khronos OpenXR 1.0, 2019).\nN + M: each side supports one standard.\nOne project can target Quest, Galaxy XR, etc."
   },
   {
-    id: "lec4-xri-vs-meta",
+    id: "lec4-xri-meta",
     track: "slides",
     deck: "Lec4",
     front: "XRI on OpenXR vs Meta XR SDK — rule of thumb?",
-    back: "Build the core in XRI (any OpenXR headset). Add a Meta component only when you can name a feature XRI doesn’t give. Never put Meta’s camera rig and an XR Origin in the same scene."
+    back: "XRI on OpenXR: the core — any OpenXR headset; XR Origin, grab, ray, poke, UI, locomotion, simulator. Labs 4–6.\nMeta XR SDK: for comparison — Quest / Horizon OS features; optional.\nRule of thumb: build the core in XRI; add Meta only when you can name the feature XRI does not give.\nNever put Meta’s camera rig and an XR Origin in the same scene."
   },
   {
     id: "lec4-platforms",
     track: "slides",
     deck: "Lec4",
-    front: "Standalone vs PC VR vs Horizon Link?",
-    back: "Standalone: chip in headset, strict budget — lab tests that count use Build And Run. PC VR: desktop GPU, highest fidelity. Link: PC renders, Quest displays — good for iteration; FPS is the PC’s."
+    front: "Standalone vs PC VR vs Meta Horizon Link?",
+    back: "Standalone: mobile chip in the headset — strict budget. Every test that counts: Build And Run.\nPC VR: desktop GPU — highest fidelity; not used in the labs.\nHorizon Link: PC renders, Quest displays — fast iteration; FPS is the PC’s, not the Quest’s."
   },
   {
     id: "lec4-exit-openxr",
     track: "slides",
     deck: "Lec4",
-    front: "Exit Q: Quest 3 now, Galaxy XR next year — which standard? What breaks it?",
-    back: "OpenXR makes it possible. Meta-only APIs, Meta camera rig instead of XR Origin, or Quest-only packages without OpenXR paths can lock you to one runtime."
+    front: "Exit Q: Quest 3 now, Galaxy XR next year — which standard? What could break it?",
+    back: "OpenXR makes that possible.\nWhat can break it: Meta-only APIs, Meta’s camera rig instead of XR Origin, or Quest-only packages without OpenXR paths."
   },
   {
     id: "lec4-exit-quiver",
     track: "slides",
     deck: "Lec4",
-    front: "Exit Q: Quiver on your back — inside-out problem and redesign?",
-    back: "Cameras lose the controller behind the back → pose drifts/freezes. Redesign: keep grab targets in view (hip/chest quiver, front pouch) or use a gesture that stays in camera FOV."
+    front: "Exit Q: A quiver on your back — inside-out problem and redesign?",
+    back: "Inside-out: cameras lose the controller behind the back → pose drifts or freezes.\nRedesign: keep grab targets in view (hip / chest quiver, front pouch) or use a gesture that stays in camera FOV."
   },
 
   /* ========== SLIDES: Lec5 3D User Interface Design ========== */
@@ -567,71 +567,71 @@ window.FLASHCARDS = [
     id: "lec5-key",
     track: "slides",
     deck: "Lec5",
-    front: "Week 5 key message — what should you remember?",
-    back: "Bowman’s five tasks. Choose ray / poke / grab by distance. Norman affordance + feedback every action. Hands: natural but no haptics and fail out of view. World- or body-locked UI; avoid head-locked menus."
+    front: "Week 5 headlines — five tasks, ray/poke/grab, hands, UI?",
+    back: "Bowman’s five tasks: selection, manipulation, travel, wayfinding, system control.\nChoose ray / poke / grab by distance.\nNorman: affordance, signifier, feedback, constraint and mapping.\nHands: natural, but no haptics; fail out of view / low light.\nWorld- or body-locked UI; avoid head-locked menus."
   },
   {
     id: "lec5-five-tasks",
     track: "slides",
     deck: "Lec5",
     front: "Bowman’s five 3D UI tasks + one technique each?",
-    back: "Selection (ray/gaze), manipulation (grab/HOMER), travel (teleport/steering), wayfinding (landmarks/maps), system control (hand menus/voice). Ask: which task, which technique at this distance?"
+    back: "Selection — virtual hand, ray casting, gaze and dwell, image plane.\nManipulation — direct grab, HOMER, two-handed.\nTravel — teleport, steering, real walking.\nWayfinding — landmarks, maps and trails.\nSystem control — hand menus, voice and gestures.\nAsk: which task is this, and which technique fits at this distance?"
   },
   {
     id: "lec5-selection",
     track: "slides",
     deck: "Lec5",
-    front: "Virtual hand vs ray vs image plane vs Go-Go?",
-    back: "Virtual hand: touch within ~0.6 m. Ray: point far, but shake amplifies. Image plane: cover object with fingers in view. Go-Go: virtual arm grows beyond real reach (less precise feel)."
+    front: "Virtual hand vs ray vs image plane vs Go-Go / HOMER?",
+    back: "Virtual hand: touch within about arm’s reach (~0.6 m).\nRay casting: point far — shake amplifies at distance.\nImage plane: cover the object with fingers in the view.\nHOMER: Hand-centered Object Manipulation Extending Ray-casting — select with a ray, then manipulate."
   },
   {
     id: "lec5-norman",
     track: "slides",
     deck: "Lec5",
     front: "Norman’s terms in VR — affordance, signifier, feedback, constraint?",
-    back: "Affordance: what you can do (looks grabable). Signifier: glow/outline/label. Feedback: color, sound, vibration after every action. Constraint/mapping: slider on a rail; control moves like the thing it drives."
+    back: "Affordance: what an object lets you do. Perceived affordance: it looks as if you can grab it.\nSignifier: a glow when the hand is near, an outline, a label.\nFeedback: the system answers every action — color, sound, vibration on controllers.\nConstraint and mapping: a slider stays on its rail; a lever moves the way the thing it controls moves."
   },
   {
     id: "lec5-ray-poke-grab",
     track: "slides",
     deck: "Lec5",
     front: "When ray, poke, or grab?",
-    back: "Within ~0.6 m: poke for buttons/sliders; grab to pick up/move/throw. Far or big panels: ray. Meta: poke for a few buttons in reach; ray for out-of-reach panels with many items."
+    back: "Within reach (~0.6 m): poke for buttons/sliders; grab to pick up / move / throw.\nFar or big panels: ray.\nWeak points: ray shake at distance; poke — nothing to feel, so the button must react; grab — no weight, small objects get lost.\nIn XRI: Select is the grip or a pinch; UI Press is the trigger or a pinch."
   },
   {
     id: "lec5-hands-limits",
     track: "slides",
     deck: "Lec5",
-    front: "Hand tracking strengths and limits?",
-    back: "Strengths: nothing to hold, natural poke, quick for visitors. Limits: no haptics; lost out of view / crossing / low light; arm fatigue; shaky joints → small targets hard. Keep fallback chain."
+    front: "Hand tracking — strengths and limits (slide)?",
+    back: "Pipeline: headset cameras → find each hand → estimate joints (26 per hand) → XRI pinch / poke / grab.\nStrengths: nothing to hold; natural poke; quick for visitors.\nLimits: no haptics; low light, one hand over the other, or hands out of view — confidence drops; hand shakes or disappears.\nKeep the fallback chain."
   },
   {
     id: "lec5-ui-distance",
     track: "slides",
     deck: "Lec5",
     front: "Where to put poke vs ray panels? Target size?",
-    back: "Poke panels: ~42–46 cm, within easy reach, slightly below eyes. Avoid 0.5–0.8 m awkward zone. Ray panels: ~0.8–3 m. Targets ≥~2.5–3°; Meta min ~22 mm poke buttons, 12 mm apart."
+    back: "Poke panels: about 42–46 cm, within easy reach, slightly below eyes.\nAvoid the awkward 0.5–0.8 m zone.\nRay panels: about 0.8–3 m.\nTargets in degrees (Fitts / angular size); Meta guidance ~22 mm poke buttons, ~12 mm apart."
   },
   {
     id: "lec5-ui-locking",
     track: "slides",
     deck: "Lec5",
     front: "World-locked vs body/hand-locked vs head-locked UI?",
-    back: "World-locked: fixed in room — stable. Body/hand-locked: always in reach (wrist menu). Head-locked: glued to view — avoid for menus; only tiny indicators. Diegetic UI is part of the world."
+    back: "World-locked: fixed in the room — stable.\nBody- / hand-locked: always in reach (wrist menu).\nHead-locked: glued to the view — avoid for menus; only tiny indicators.\nDiegetic UI is part of the world (watch, dial on a machine)."
   },
   {
     id: "lec5-exit-tasks",
     track: "slides",
     deck: "Lec5",
-    front: "Exit Q: Name the task — button, move chair, next room, settings. If hands drop?",
-    back: "Button: system control (selection). Move chair: manipulation. Next room: travel. Settings: system control. If hand tracking drops: controllers (and gaze/pointer fallback) still work for the same actions."
+    front: "Exit Q: Name the task — pressing a button on a panel, moving a chair, going to the next room, opening the settings. Which still work if hand tracking drops out?",
+    back: "Pressing a button on a panel — system control (selection).\nMoving a chair — manipulation.\nGoing to the next room — travel.\nOpening the settings — system control.\nIf hand tracking drops: controllers (same actions; fallback chain) still work."
   },
   {
     id: "lec5-exit-miss",
     track: "slides",
     deck: "Lec5",
-    front: "Exit Q: Poke buttons 2 cm at 0.6 m — users miss. Two changes?",
-    back: "Make them larger in angular size (bigger buttons / Meta ~22 mm+), and/or add spacing; or move to a better distance / switch frequent actions to ray or larger poke targets."
+    front: "Exit Q: Your poke buttons are 2 cm wide at 0.6 m, and users miss them. Name two changes.",
+    back: "Make them larger in angular size (bigger buttons / Meta ~22 mm+).\nAdd spacing between targets.\n(Or move to a better distance / switch frequent actions to ray.)"
   },
 
   /* ========== SLIDES: Lec6 Immersive Environments and Performance ========== */
@@ -639,63 +639,63 @@ window.FLASHCARDS = [
     id: "lec6-key",
     track: "slides",
     deck: "Lec6",
-    front: "Week 6 key message — what should you remember?",
-    back: "Build a place (presence via scale, light, sound), not just a menu. Keep every frame on time at 72 Hz (~13.9 ms). Measure average FPS and the 1% low — stutter hides in the average."
+    front: "Week 6 headlines — a place, not a menu; keep every frame on time?",
+    back: "A place, not a menu: presence via scale, light, sound.\nKeep every frame on time — frame budget at 72 Hz ≈ 13.9 ms.\nMeasure average FPS and the 1% low — stutter hides in the average."
   },
   {
     id: "lec6-slater",
     track: "slides",
     deck: "Lec6",
-    front: "Place illusion vs plausibility (Slater)?",
-    back: "Place illusion: “I am in this place” (tracking, stable FPS, correct scale, spatial sound). Plausibility: “this is really happening” (world reacts; rules/physics consistent; body present and under control)."
+    front: "Place illusion vs plausibility (Slater 2009)?",
+    back: "Place illusion — “I am in this place”: head tracking with low latency; a stable frame rate; correct scale; sound from places.\nPlausibility — “What is happening is really happening”: the world reacts to you; rules and physics stay the same; your body: there, yours, in your control.\nMel Slater splits presence into these two parts."
   },
   {
     id: "lec6-breaks",
     track: "slides",
     deck: "Lec6",
     front: "What breaks presence — four headings from the slides?",
-    back: "Scale (wrong sizes/eye height), lighting (inconsistent light/no shadows → float), sound (silent room feels dead), frame rate (judder breaks presence and can sicken)."
+    back: "Scale — wrong sizes / eye height.\nLighting — inconsistent light / no shadows → objects float.\nSound — a silent room feels dead.\nFrame rate — judder breaks presence and can sicken."
   },
   {
     id: "lec6-scale",
     track: "slides",
     deck: "Lec6",
     front: "Scale rule for Unity VR scenes?",
-    back: "1 unit = 1 meter. Use familiar real-sized objects (e.g. a sofa) as anchors. Eye height comes from tracking (~1.6 m standing). Check scale in the headset — desktop view hides it."
+    back: "1 unit = 1 meter.\nUse familiar real-sized objects (e.g. a sofa) as anchors.\nEye height comes from tracking (~1.6 m standing).\nCheck scale in the headset — the desktop view hides it."
   },
   {
     id: "lec6-light",
     track: "slides",
     deck: "Lec6",
     front: "Real-time vs baked light on a mobile chip?",
-    back: "Real-time: every frame; each shadowed light redraws the scene from the light. Baked: computed once into lightmaps — almost free at runtime for statics. Light probes light movers. Bake statics; keep ≤1 real-time light."
+    back: "Real-time: every frame; each shadowed light redraws the scene from the light.\nBaked: computed once into lightmaps — almost free at runtime for statics.\nLight probes light movers.\nBake statics; keep ≤1 real-time light on a mobile chip."
   },
   {
     id: "lec6-sound",
     track: "slides",
     deck: "Lec6",
     front: "Sound in space — three lecture tips?",
-    back: "Sounds from places (Spatial Blend 1), a quiet ambient so the room isn’t dead (Blend 0), and a visual cue/caption for important sounds for players who can’t hear them."
+    back: "Sounds from places — Spatial Blend 1.\nA quiet ambient so the room isn’t dead — Blend 0.\nA visual cue / caption for important sounds for players who can’t hear them."
   },
   {
     id: "lec6-fps",
     track: "slides",
     deck: "Lec6",
     front: "Average FPS vs 1% low — why both?",
-    back: "Average over a fixed walkthrough shows if you keep ~72 at 72 Hz. 1% low is the slowest 1% of frames — an average of 72 can hide judder you feel. Measure on headset, change one thing, remeasure the same path."
+    back: "Average FPS over a fixed walkthrough — are you near 72 at 72 Hz?\n1% low: the slowest 1% of frames — an average of 72 can hide judder you feel.\nMeasure on the headset; change one thing; remeasure the same path."
   },
   {
     id: "lec6-fixes",
     track: "slides",
     deck: "Lec6",
     front: "Two performance fixes from the slides — and their costs?",
-    back: "Shadows off (less GPU; objects may float). Render Scale 0.8 (fewer pixels; text softer). Every fix has a cost — write it next to the gain."
+    back: "Shadows off — less GPU; objects may float.\nRender Scale 0.8 — fewer pixels; text softer.\nEvery fix has a cost — write it next to the gain."
   },
   {
     id: "lec6-exit",
     track: "slides",
     deck: "Lec6",
-    front: "Exit Q: Average ~71 FPS but moving things stutter toward the window — which number? What look for?",
-    back: "The 1% low (or worst frames) shows the stutter. Look toward the window for GPU spikes: shadows, extra lights, overdraw, high-cost materials/particles — then change one thing and remeasure."
+    front: "Exit Q: Average is about 71 FPS, but a tester says moving things stutter when they look toward the window. Which number shows this, and what would you look for?",
+    back: "The 1% low (slowest frames) shows the stutter — not the average.\nLook toward the window for GPU spikes: shadows, extra lights, overdraw, high-cost materials / particles.\nChange one thing; remeasure the same walkthrough."
   }
 ];
